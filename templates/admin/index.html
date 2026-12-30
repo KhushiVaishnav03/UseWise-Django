@@ -1,0 +1,57 @@
+
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="uw-dashboard">
+
+    <div class="uw-welcome">
+        <div>
+            <span class="uw-label">ADMIN OVERVIEW</span>
+            <h1>Welcome to UseWise 💜</h1>
+            <p>Manage your knowledge platform from one place.</p>
+        </div>
+        <div class="uw-icon">✦</div>
+    </div>
+
+    <div class="uw-stats">
+
+        <div class="uw-stat-card">
+            <span class="uw-stat-icon">📚</span>
+            <p>Total Tools</p>
+            <h2>{{ total_tools }}</h2>
+            <small>Available on UseWise</small>
+        </div>
+
+        <div class="uw-stat-card">
+            <span class="uw-stat-icon">🗂️</span>
+            <p>Total Categories</p>
+            <h2>{{ total_categories }}</h2>
+            <small>Knowledge categories</small>
+        </div>
+
+        <div class="uw-stat-card">
+            <span class="uw-stat-icon">⭐</span>
+            <p>Featured Tools</p>
+            <h2>{{ featured_tools_count }}</h2>
+            <small>Featured content</small>
+        </div>
+
+    </div>
+
+    <div class="uw-management">
+        <h2>Content Management</h2>
+        <p>Manage your tools and categories below.</p>
+    </div>
+
+</div>
+
+{{ block.super }}
+
+{% endblock %}

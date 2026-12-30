@@ -1,0 +1,144 @@
+
+/* USEWISE PROFESSIONAL ADMIN DASHBOARD */
+
+.uw-dashboard {
+    margin: 10px 0 30px;
+}
+
+.uw-welcome {
+    background: linear-gradient(120deg, #352047, #8956ca);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.uw-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #e5d1ff;
+}
+
+.uw-welcome h1 {
+    color: white;
+    font-size: 28px;
+    margin: 15px 0 8px;
+}
+
+.uw-welcome p {
+    color: #eadfff;
+    margin: 0;
+}
+
+.uw-icon {
+    font-size: 65px;
+    color: #e7d2ff;
+}
+
+.uw-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.uw-stat-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #eee3fa;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(70,40,100,.05);
+}
+
+.uw-stat-icon {
+    font-size: 27px;
+}
+
+.uw-stat-card p {
+    color: #777080;
+    margin: 15px 0 5px;
+}
+
+.uw-stat-card h2 {
+    font-size: 32px;
+    color: #8956ca;
+    margin: 5px 0;
+}
+
+.uw-stat-card small {
+    color: #99909f;
+}
+
+.uw-management {
+    background: #f6f0ff;
+    border-radius: 13px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+}
+
+.uw-management h2 {
+    color: #39264d;
+    margin: 0 0 8px;
+}
+
+.uw-management p {
+    color: #777080;
+    margin: 0;
+}
+
+/* Admin theme */
+
+#header {
+    background: #352047;
+    color: white;
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: white;
+    font-weight: 700;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #8956ca;
+}
+
+a:link, a:visited {
+    color: #8050bf;
+}
+
+.button, input[type=submit],
+input[type=button], .submit-row input {
+    background: #8956ca;
+    border-radius: 7px;
+}
+
+.button:hover, input[type=submit]:hover {
+    background: #7040aa;
+}
+
+@media(max-width: 767px) {
+    .uw-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .uw-welcome {
+        padding: 23px;
+    }
+
+    .uw-welcome h1 {
+        font-size: 23px;
+    }
+
+    .uw-icon {
+        font-size: 40px;
+    }
+}

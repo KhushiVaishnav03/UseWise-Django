@@ -1,0 +1,179 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UseWise | Smart Learning Hub</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Use<span>Wise.</span></a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'explore' %}">Explore</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="#explore" class="nav-btn">Get Started →</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">✦ YOUR SMART KNOWLEDGE GUIDE</span>
+
+        <h1>Know What to Use,<br>
+            <span>When & Where.</span>
+        </h1>
+
+        <p>
+            Discover the right tools, technologies and applications.
+            Learn what they do, why they matter and when to use them.
+        </p>
+
+        <a href="{% url 'explore' %}" class="primary-btn">
+    		Explore Tools →
+	</a>
+        <a href="#categories" class="secondary-btn">Browse Categories</a>
+    </div>
+
+    <div class="hero-card">
+        <div class="card-icon">💡</div>
+        <h3>Learn Smarter</h3>
+        <p>Find the right solution for every situation.</p>
+        <div class="mini-tags">
+            <span>Python</span>
+            <span>AI</span>
+            <span>Design</span>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="explore">
+    <div class="section-heading">
+        <span class="tag">EXPLORE KNOWLEDGE</span>
+        <h2>Everything you need to <span>know.</span></h2>
+        <p>Simple explanations for smarter decisions.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">🔍</div>
+            <h3>What to Use?</h3>
+            <p>Discover the right tools for your requirements.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">⏰</div>
+            <h3>When to Use?</h3>
+            <p>Understand the right time and situation.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📍</div>
+            <h3>Where to Use?</h3>
+            <p>Know where each technology works best.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📚</div>
+            <h3>How to Use?</h3>
+            <p>Learn through easy step-by-step guides.</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="categories" id="categories">
+    <div class="section-heading">
+        <span class="tag">POPULAR TOPICS</span>
+        <h2>Explore <span>Categories</span></h2>
+    </div>
+
+    <div class="category-grid">
+        {% for category in categories %}
+        <a class="category-card"
+           href="{% url 'explore' %}?category={{ category.slug }}"
+           style="text-decoration:none;color:inherit;">
+
+            <h3>{{ category.name }}</h3>
+            <small>{{ category.description }}</small>
+        </a>
+        {% empty %}
+        <p>Categories coming soon!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="features" id="featured">
+    <div class="section-heading">
+        <span class="tag">HANDPICKED TOOLS</span>
+        <h2>Featured <span>Tools</span></h2>
+        <p>Discover useful tools and technologies.</p>
+    </div>
+
+    <div class="feature-grid">
+        {% for tool in featured_tools %}
+        <div class="feature-card">
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.short_description }}</p>
+            <br>
+            <a href="{{ tool.get_absolute_url }}">
+                Learn More →
+            </a>
+        </div>
+        {% empty %}
+        <p>Featured tools coming soon!</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+{% if recent_tools %}
+<section class="features">
+    <div class="section-heading">
+        <span class="tag">YOUR ACTIVITY</span>
+        <h2>Recently <span>Viewed</span></h2>
+        <p>Continue learning where you left off.</p>
+    </div>
+
+    <div class="tool-grid">
+        {% for tool in recent_tools %}
+        <div class="tool-card">
+            <span class="tag">{{ tool.category.name }}</span>
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.short_description }}</p>
+            <a href="{{ tool.get_absolute_url }}">Continue Learning →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+
+
+
+
+<section class="about" id="about">
+    <span class="tag">ABOUT USEWISE</span>
+    <h2>Less Confusion. <span>More Clarity.</span></h2>
+    <p>Our mission is to help everyone understand which tool to
+       use, when to use it and how to use it effectively.</p>
+</section>
+
+
+
+<footer>
+    <a href="/" class="logo">Use<span>Wise.</span></a>
+    <p>Learn it. Understand it. Use it wisely.</p>
+    <p>© 2026 UseWise. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explore Tools | UseWise</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Use<span>Wise.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'explore' %}">Explore</a>
+        <a href="/#categories">Categories</a>
+    </nav>
+    <a href="{% url 'compare' %}" class="nav-btn">Compare Tools</a>
+</header>
+
+<section class="explore-header">
+    <span class="tag">DISCOVER KNOWLEDGE</span>
+    <h1>Explore <span>Tools & Technologies</span></h1>
+    <p>Find the right tool for your next project.</p>
+
+    <form method="GET" action="{% url 'explore' %}" class="search-form">
+        <input type="text" name="q"
+               value="{{ query }}"
+               placeholder="Search Python, Django, AI...">
+
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+            <option value="{{ category.slug }}"
+                {% if selected_category == category.slug %}selected{% endif %}>
+                {{ category.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="sort">
+            <option value="name" {% if sort == 'name' %}selected{% endif %}>
+                Name A-Z
+            </option>
+            <option value="newest" {% if sort == 'newest' %}selected{% endif %}>
+                Newest First
+            </option>
+        </select>
+
+        <button type="submit">Search →</button>
+    </form>
+</section>
+
+<section class="features">
+    <div class="section-heading">
+        <h2>Available <span>Tools</span></h2>
+        <p>{{ tools|length }} tools found</p>
+    </div>
+
+    <div class="tool-grid">
+        {% for tool in tools %}
+        <div class="tool-card">
+            <span class="tag">{{ tool.category.name }}</span>
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.short_description }}</p>
+
+            <a href="{{ tool.get_absolute_url }}">Learn More →</a>
+
+            <form method="POST" action="{% url 'compare_toggle' %}">
+                {% csrf_token %}
+                <input type="hidden" name="slug" value="{{ tool.slug }}">
+                <button class="compare-btn" type="submit">
+                    Add / Remove Compare
+                </button>
+            </form>
+        </div>
+        {% empty %}
+        <div class="tool-card">
+            <h3>No tools found</h3>
+            <p>Try another search or category.</p>
+            <a href="{% url 'explore' %}">View All Tools</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% if recent_tools %}
+<section class="features">
+    <div class="section-heading">
+        <h2>Recently <span>Viewed</span></h2>
+    </div>
+    <div class="tool-grid">
+        {% for tool in recent_tools %}
+        <div class="tool-card">
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.short_description }}</p>
+            <a href="{{ tool.get_absolute_url }}">View Again →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<footer>
+    <a href="/" class="logo">Use<span>Wise.</span></a>
+    <p>Learn it. Understand it. Use it wisely.</p>
+    <p>© 2026 UseWise. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

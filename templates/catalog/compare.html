@@ -1,0 +1,101 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compare Tools | UseWise</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Use<span>Wise.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'explore' %}">Explore</a>
+    </nav>
+    <a href="{% url 'explore' %}" class="nav-btn">Add Tools +</a>
+</header>
+
+<section class="explore-header">
+    <span class="tag">SMART DECISIONS</span>
+    <h1>Compare <span>Tools</span></h1>
+    <p>Understand which tool is right for your needs.</p>
+</section>
+
+<main class="comparison-container">
+
+    {% if compare_tools %}
+    <div class="comparison-grid">
+
+        {% for tool in compare_tools %}
+        <div class="comparison-card">
+
+            <span class="tag">{{ tool.category.name }}</span>
+            <h2>{{ tool.name }}</h2>
+            <p>{{ tool.short_description }}</p>
+
+            <div class="comparison-section">
+                <h3>What is it?</h3>
+                <p>{{ tool.what_is_it|linebreaksbr }}</p>
+            </div>
+
+            <div class="comparison-section">
+                <h3>Why use it?</h3>
+                <p>{{ tool.why_use_it|linebreaksbr }}</p>
+            </div>
+
+            <div class="comparison-section">
+                <h3>When to use it?</h3>
+                <p>{{ tool.when_to_use|linebreaksbr }}</p>
+            </div>
+
+            <div class="comparison-section">
+                <h3>Where to use it?</h3>
+                <p>{{ tool.where_to_use|linebreaksbr }}</p>
+            </div>
+
+            <div class="comparison-section">
+                <h3>How to use it?</h3>
+                <p>{{ tool.how_to_use|linebreaksbr }}</p>
+            </div>
+
+            <form method="POST" action="{% url 'compare_toggle' %}">
+                {% csrf_token %}
+                <input type="hidden" name="slug" value="{{ tool.slug }}">
+                <button type="submit" class="compare-btn">
+                    Remove from Comparison
+                </button>
+            </form>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="comparison-empty">
+        <h2>No tools selected yet!</h2>
+        <p>Select tools from Explore to compare them.</p>
+        <a href="{% url 'explore' %}" class="primary-btn">
+            Explore Tools →
+        </a>
+    </div>
+    {% endif %}
+
+    <p class="comparison-note">
+        You can compare up to 3 tools at a time.
+    </p>
+
+</main>
+
+<footer>
+    <a href="/" class="logo">Use<span>Wise.</span></a>
+    <p>Learn it. Understand it. Use it wisely.</p>
+    <p>© 2026 UseWise. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
